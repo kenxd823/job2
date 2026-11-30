@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Shared Keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portfolioPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+/* Portfolio Theme Tokens (Dark default / Light via data-theme) */
+.portfolio-theme {
+  --p-bg: #0b1120;
+  --p-bg-alt: #0f172a;
+  --p-surface: rgba(30, 41, 59, 0.65);
+  --p-surface-solid: #162033;
+  --p-surface-hover: rgba(30, 41, 59, 0.92);
+  --p-border: rgba(148, 163, 184, 0.16);
+  --p-border-strong: rgba(56, 189, 248, 0.35);
+  --p-text: #f1f5f9;
+  --p-text-secondary: #cbd5e1;
+  --p-text-muted: #94a3b8;
+  --p-accent: #10b981;
+  --p-accent-secondary: #38bdf8;
+  --p-accent-soft: rgba(16, 185, 129, 0.14);
+  --p-accent-gradient: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
+  --p-shadow-sm: 0 4px 16px rgba(2, 6, 23, 0.28);
+  --p-shadow-md: 0 12px 32px rgba(2, 6, 23, 0.42);
+  --p-header-bg: rgba(11, 17, 32, 0.8);
+  --p-code-bg: #09101d;
+  --p-font-sans: var(--font-ibm-plex-sans-thai), var(--font-plus-jakarta-sans),
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --p-font-display: var(--font-plus-jakarta-sans), var(--font-ibm-plex-sans-thai),
+    sans-serif;
+  --p-font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+}
+
+.portfolio-theme[data-theme="light"] {
+  --p-bg: #f8fafc;
+  --p-bg-alt: #f1f5f9;
+  --p-surface: #ffffff;
+  --p-surface-solid: #ffffff;
+  --p-surface-hover: #ffffff;
+  --p-border: rgba(15, 23, 42, 0.1);
+  --p-border-strong: rgba(16, 185, 129, 0.45);
+  --p-text: #0f172a;
+  --p-text-secondary: #334155;
+  --p-text-muted: #64748b;
+  --p-accent: #059669;
+  --p-accent-secondary: #0284c7;
+  --p-accent-soft: rgba(5, 150, 105, 0.1);
+  --p-accent-gradient: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+  --p-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --p-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+  --p-header-bg: rgba(248, 250, 252, 0.86);
+  --p-code-bg: #0f172a;
+}
+
+.portfolio-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.portfolio-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .portfolio-theme,
+  .portfolio-theme[data-theme="dark"],
+  .portfolio-theme[data-theme="light"] {
+    --p-bg: #ffffff;
+    --p-bg-alt: #ffffff;
+    --p-surface: #ffffff;
+    --p-surface-solid: #ffffff;
+    --p-text: #0f172a;
+    --p-text-secondary: #334155;
+    --p-text-muted: #475569;
+    --p-border: #cbd5e1;
+  }
+
+  .portfolio-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
