@@ -1,11 +1,11 @@
 const BUTTON_VARIANTS = {
     default: {
         label: 'Default Button',
-        description: 'ปุ่มสีทึบ (Solid)'
+        description: 'ปุ่มสีทึบ '
     },
     outline: {
         label: 'Outline Button',
-        description: 'ปุ่มมีเส้นขอบ (Bordered)'
+        description: 'ปุ่มมีเส้นขอบ '
     },
     ghost: {
         label: 'Ghost Button',
@@ -39,25 +39,47 @@ function createButton({ variant = 'default', label, disabled = false, onClick })
     return button;
 }
 
+/**
+ * เปลี่ยนอัตลักษณ์ของ Button Component ที่มีอยู่
+ */
+function setButtonVariant(button, variant) {
+    const validVariant = Object.prototype.hasOwnProperty.call(BUTTON_VARIANTS, variant)
+        ? variant
+        : 'default';
+
+    button.className = `btn btn--${validVariant}`;
+    button.dataset.variant = validVariant;
+    button.textContent = BUTTON_VARIANTS[validVariant].label;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const showcase = document.getElementById('buttonShowcase');
-    const statusPanel = document.getElementById('statusPanel');
-    const statusText = document.getElementById('statusText');
+    const previewPanel = document.getElementById('previewPanel');
 
-    if (!showcase) {
+    if (!showcase || !previewPanel) {
         return;
     }
 
-    const clickCounts = {
-        default: 0,
-        outline: 0,
-        ghost: 0,
-        error: 0
-    };
+    // สร้างปุ่มตัวอย่างเริ่มต้นเป็นปุ่มปกติ (default)
+    const previewButton = createButton({
+        variant: 'default',
+        label: 'Button'
+    });
+    previewPanel.appendChild(previewButton);
+
+    const variantCards = new Map();
+
+    function selectVariant(selectedVariant) {
+        setButtonVariant(previewButton, selectedVariant);
+        variantCards.forEach((card, variant) => {
+            card.classList.toggle('is-active', variant === selectedVariant);
+        });
+    }
 
     Object.entries(BUTTON_VARIANTS).forEach(([variant, config]) => {
         const card = document.createElement('div');
         card.className = 'variant-item';
+        card.dataset.variant = variant;
 
         const meta = document.createElement('div');
         meta.className = 'variant-meta';
@@ -75,17 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const button = createButton({
             variant,
             label: config.label,
-            onClick: (_event, selectedVariant) => {
-                clickCounts[selectedVariant] += 1;
-                if (statusPanel && statusText) {
-                    statusPanel.dataset.variant = selectedVariant;
-                    statusText.textContent =
-                        `คลิกปุ่ม "${selectedVariant}" (${config.description}) — กดไปแล้ว ${clickCounts[selectedVariant]} ครั้ง`;
-                }
-            }
+            onClick: (_event, selectedVariant) => selectVariant(selectedVariant)
         });
 
         card.append(meta, button);
         showcase.appendChild(card);
+        variantCards.set(variant, card);
     });
 });

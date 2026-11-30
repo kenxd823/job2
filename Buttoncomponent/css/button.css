@@ -49,6 +49,17 @@
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
 }
 
+.variant-item.is-active {
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+}
+
+.variant-item.is-active[data-variant="error"] {
+    border-color: #dc2626;
+    box-shadow: 0 10px 24px rgba(220, 38, 38, 0.12);
+}
+
 .variant-meta {
     display: flex;
     flex-direction: column;
@@ -186,68 +197,15 @@
     box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.25);
 }
 
-/* Status Feedback Panel */
-.status-panel {
+/* Preview Button Panel */
+.preview-panel {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 14px 18px;
-    border-radius: 12px;
+    padding: 22px 20px;
+    border-radius: 14px;
     background-color: #f8fafc;
-    border: 1.5px solid #e2e8f0;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: #94a3b8;
-    flex-shrink: 0;
-    transition: background-color 0.2s ease;
-}
-
-.status-text {
-    font-size: 14px;
-    color: #334155;
-    font-weight: 500;
-}
-
-.status-panel[data-variant="default"] {
-    background-color: #eff6ff;
-    border-color: #bfdbfe;
-}
-
-.status-panel[data-variant="default"] .status-dot {
-    background-color: #2563eb;
-}
-
-.status-panel[data-variant="outline"] {
-    background-color: #f0f9ff;
-    border-color: #7dd3fc;
-}
-
-.status-panel[data-variant="outline"] .status-dot {
-    background-color: #0284c7;
-}
-
-.status-panel[data-variant="ghost"] {
-    background-color: #f8fafc;
-    border-color: #cbd5e1;
-}
-
-.status-panel[data-variant="ghost"] .status-dot {
-    background-color: #475569;
-}
-
-.status-panel[data-variant="error"] {
-    background-color: #fef2f2;
-    border-color: #fecaca;
-}
-
-.status-panel[data-variant="error"] .status-dot {
-    background-color: #dc2626;
+    border: 1.5px dashed #cbd5e1;
 }
 
 @media (max-width: 640px) {
