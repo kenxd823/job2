@@ -1,11 +1,18 @@
 import Link from "next/link"
-
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 function Page() {
     return (
-        <ul>
-            <li><Link href="/customers/server">SSR</Link></li>
-            <li><Link href="/customers/client">CSR</Link></li>
-        </ul>
+        <Card
+        >
+            <CardHeader>
+                <CardTitle>ลูกค้า</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <Link href="/customers/client">Client Component</Link>
+                <br />
+                <Link href="/customers/server">Server Component</Link>
+            </CardContent>
+        </Card>
     )
 }
 
