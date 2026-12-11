@@ -15,7 +15,7 @@ function Page() {
 
   useEffect(() => {
     async function fetchCustomers() {
-      const response = await fetch("/api/v1/customers");
+      const response = await fetch("http://localhost:5214/api/v1/customers");
       const customers = await response.json();
       setCustomers(customers.items);
     }

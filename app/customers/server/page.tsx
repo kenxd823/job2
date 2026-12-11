@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/table"
 
 async function getCustomers() {
-    const response = await fetch("http://localhost:3000/api/v1/customers");
+    const response = await fetch("http://localhost:5214/api/v1/customers");
     const customers = await response.json();
     return customers;
 }
