@@ -2,7 +2,7 @@ using CustomersApi.Models;
 
 namespace CustomersApi.Repositories;
 
-public class Repository
+public class CustomerRepository
 {
     public List<Customer> Customers { get; } = [];
 

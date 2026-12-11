@@ -5,7 +5,7 @@ using Scalar.AspNetCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
-builder.Services.AddSingleton<Repository>();
+builder.Services.AddSingleton<CustomerRepository>();
 
 var app = builder.Build();
 

@@ -14,7 +14,7 @@ public static class UpdateCustomerEndpoint
 {
     public static IEndpointRouteBuilder MapUpdateCustomer(this IEndpointRouteBuilder group)
     {
-        group.MapPut("/{id:guid}", (Guid id, UpdateCustomerRequest request, Repository repo) =>
+        group.MapPut("/{id:guid}", (Guid id, UpdateCustomerRequest request, CustomerRepository repo) =>
         {
             var existing = repo.GetById(id);
             if (existing is null)

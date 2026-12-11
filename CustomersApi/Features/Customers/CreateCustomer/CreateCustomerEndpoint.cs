@@ -14,7 +14,7 @@ public static class CreateCustomerEndpoint
 {
     public static IEndpointRouteBuilder MapCreateCustomer(this IEndpointRouteBuilder group)
     {
-        group.MapPost("/", (CreateCustomerRequest request, Repository repo) =>
+        group.MapPost("/", (CreateCustomerRequest request, CustomerRepository repo) =>
         {
             var customer = new Customer
             {

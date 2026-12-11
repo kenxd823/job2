@@ -6,7 +6,7 @@ public static class DeleteCustomerEndpoint
 {
     public static IEndpointRouteBuilder MapDeleteCustomer(this IEndpointRouteBuilder group)
     {
-        group.MapDelete("/{id:guid}", (Guid id, Repository repo) =>
+        group.MapDelete("/{id:guid}", (Guid id, CustomerRepository repo) =>
         {
             var existing = repo.GetById(id);
             if (existing is null)

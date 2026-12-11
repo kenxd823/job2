@@ -6,7 +6,7 @@ public static class GetCustomersEndpoint
 {
     public static IEndpointRouteBuilder MapGetCustomers(this IEndpointRouteBuilder group)
     {
-        group.MapGet("/", (Repository repo) =>
+        group.MapGet("/", (CustomerRepository repo) =>
         {
             return Results.Ok(repo.GetAll());
         })
