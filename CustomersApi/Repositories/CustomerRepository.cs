@@ -1,24 +1,31 @@
+using CustomersApi.Data;
 using CustomersApi.Models;
 
 namespace CustomersApi.Repositories;
 
 public class CustomerRepository
 {
-    public List<Customer> Customers { get; } = [];
+    private readonly AppDbContext _db;
+
+    public CustomerRepository(AppDbContext db)
+    {
+        _db = db;
+    }
 
     public void Add(Customer customer)
     {
-        Customers.Add(customer);
+        _db.Customers.Add(customer);
+        _db.SaveChanges();
     }
 
     public List<Customer> GetAll()
     {
-        return Customers;
+        return _db.Customers.ToList();
     }
 
     public Customer? GetById(Guid id)
     {
-        return Customers.FirstOrDefault(c => c.Id == id);
+        return _db.Customers.Find(id);
     }
 
     public void Update(Guid id, Customer updatedCustomer)
@@ -33,10 +40,14 @@ public class CustomerRepository
         existing.LastName = updatedCustomer.LastName;
         existing.PhoneNumber = updatedCustomer.PhoneNumber;
         existing.Address = updatedCustomer.Address;
+
+        _db.Customers.Update(existing);
+        _db.SaveChanges();
     }
 
     public void Delete(Customer customer)
     {
-        Customers.Remove(customer);
+        _db.Customers.Remove(customer);
+        _db.SaveChanges();
     }
 }
